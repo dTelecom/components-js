@@ -38,7 +38,7 @@ The [React conference guide](https://docs.dtelecom.org/guides/video-conference-r
 - [Styles](./packages/styles) publishes the theme imported above.
 - [Core](./packages/core) provides the shared state used by the React components.
 
-Use `yarn install --frozen-lockfile` and `yarn build:react` from the repository root to build the components and their workspace dependencies. The [original Next.js gallery](./examples/nextjs) is retained as an upstream layout reference.
+Use `yarn install --frozen-lockfile` and `yarn build:react` from the repository root to build the components and their workspace dependencies.
 
 ### Check a release candidate
 

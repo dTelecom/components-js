@@ -1,4 +1,4 @@
-import type { Styles } from '@livekit/components-styles/dist/types_unprefixed/index.scss';
+import type { Styles } from '@dtelecom/components-styles/dist/types_unprefixed/index.scss';
 import type { Participant } from '@dtelecom/livekit-client';
 import { Track } from '@dtelecom/livekit-client';
 import { mutedObserver } from '../observables/participant';

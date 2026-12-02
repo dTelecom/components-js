@@ -11,11 +11,10 @@ Documentation and Guides to get you started with LiveKit components for React.
 - [Home](../../README.md)
 - **Docs**
   - [Docs 👈](../../docs/alpha-docs/README.md)
-  - [Storybook](../../docs/storybook/README.md)
 - **Framework Implementations**:
   - [React](../../packages/react/README.md)
 - **Examples**
-  - [Next.js](../../examples/nextjs/README.md)
+  - [React first-call example](../../examples/first-call/README.md)
 - **Internal Packages**
   - [Core](../../packages/core/README.md)
   - [Styles](../../packages/styles/README.md)
