@@ -1,12 +1,66 @@
 {
-  "extends": ["config:base"],
-  "schedule": "on the first day of the month",
-  "rangeStrategy": "auto",
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "forkProcessing": "enabled",
+  "timezone": "Etc/UTC",
+  "automerge": false,
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "prConcurrentLimit": 4,
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     {
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["patch", "minor"],
-      "groupName": "devDependencies (non-major)"
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "minimumReleaseAge": "14 days",
+      "schedule": [
+        "* 0-5 1 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "development patches"
+    },
+    {
+      "matchPackageNames": [
+        "/webrtc|cryptography|fast-jwt|pyjwt|^@x402\\/|^@solana\\//i"
+      ],
+      "groupName": null,
+      "automerge": false
     }
-  ]
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "dependencyDashboardApproval": false,
+    "minimumReleaseAge": "0 days",
+    "schedule": [
+      "at any time"
+    ],
+    "vulnerabilityFixStrategy": "lowest",
+    "groupName": null,
+    "labels": [
+      "security"
+    ]
+  }
 }
