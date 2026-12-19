@@ -78,11 +78,12 @@ export function usePreviewTracks(
   const trackLock = React.useMemo(() => new Mutex(), []);
 
   React.useEffect(() => {
+    setTracks(undefined);
     let needsCleanup = false;
     let localTracks: Array<LocalTrack> = [];
     trackLock.lock().then(async (unlock) => {
       try {
-        if (options.audio || options.video) {
+        if (!needsCleanup && (options.audio || options.video)) {
           localTracks = await createLocalTracks(options);
 
           if (needsCleanup) {
@@ -260,13 +261,23 @@ export function PreJoin({
   const [audioDeviceId, setAudioDeviceId] = React.useState<string>(initialAudioDeviceId);
   const [language, setLanguage] = React.useState<string | undefined>(defaultLanguageCode);
 
-  const tracks = !disableVideo ? usePreviewTracks(
+  const tracks = usePreviewTracks(
     {
-      audio: audioEnabled ? initialAudioDeviceId === DEFAULT_USER_CHOICES.audioDeviceId ? true : { deviceId: initialAudioDeviceId } : false,
-      video: videoEnabled ? initialVideoDeviceId === DEFAULT_USER_CHOICES.videoDeviceId ? true : { deviceId: initialVideoDeviceId } : false,
+      audio:
+        !disableVideo && audioEnabled
+          ? initialAudioDeviceId === DEFAULT_USER_CHOICES.audioDeviceId
+            ? true
+            : { deviceId: initialAudioDeviceId }
+          : false,
+      video:
+        !disableVideo && videoEnabled
+          ? initialVideoDeviceId === DEFAULT_USER_CHOICES.videoDeviceId
+            ? true
+            : { deviceId: initialVideoDeviceId }
+          : false,
     },
     onError,
-  ) : undefined;
+  );
 
   const videoEl = React.useRef(null);
 

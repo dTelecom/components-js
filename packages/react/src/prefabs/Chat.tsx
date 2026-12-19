@@ -8,11 +8,10 @@ import { setupChat } from '@dtelecom/components-core';
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { useMaybeLayoutContext, useRoomContext } from '../context';
-import { useObservableState } from '../hooks/internal/useObservableState';
 import { cloneSingleChild } from '../utils';
 import type { MessageFormatter } from '../components/ChatEntry';
 import { ChatEntry } from '../components/ChatEntry';
-import { Participant } from '@dtelecom/livekit-client';
+import type { Participant, Room } from '@dtelecom/livekit-client';
 import { LanguageOptions } from './PreJoin';
 import { ChatTypeSwitch } from '../components/ChatTypeSwitch';
 import clsx from 'clsx';
@@ -38,26 +37,54 @@ export interface IUseChat {
 
 /** @public */
 export function useChat(): IUseChat {
-  const room = useRoomContext();
-  const [setup, setSetup] = React.useState<ReturnType<typeof setupChat>>();
-  const isSending = useObservableState(setup?.isSendingObservable, false);
-  const chatMessages = useObservableState(setup?.messageObservable, []);
-  const transcriptions = useObservableState(setup?.transcriptionObservable, []);
+  return useRoomChat(useRoomContext());
+}
+
+function useRoomChat(room: Room | undefined): IUseChat {
+  const [session, setSession] = React.useState<{ room: Room; chat: IUseChat }>();
 
   React.useEffect(() => {
-    const setupChatReturn = setupChat(room);
-    setSetup(setupChatReturn);
-    return setupChatReturn.destroy;
+    if (!room) {
+      setSession(undefined);
+      return;
+    }
+
+    const setup = setupChat(room);
+    const { send, sendTranscription, addLocalMessage } = setup;
+    setSession({
+      room,
+      chat: {
+        send,
+        sendTranscription,
+        addLocalMessage,
+        chatMessages: [],
+        transcriptions: [],
+        isSending: false,
+      },
+    });
+
+    function update(change: Partial<IUseChat>) {
+      setSession((current) =>
+        current && current.room === room
+          ? { room: current.room, chat: { ...current.chat, ...change } }
+          : current,
+      );
+    }
+
+    const subscriptions = [
+      setup.isSendingObservable.subscribe((isSending) => update({ isSending })),
+      setup.messageObservable.subscribe((chatMessages) => update({ chatMessages })),
+      setup.transcriptionObservable.subscribe((transcriptions) => update({ transcriptions })),
+    ];
+    return () => {
+      subscriptions.forEach((subscription) => subscription.unsubscribe());
+      setup.destroy();
+    };
   }, [room]);
 
-  return {
-    send: setup?.send,
-    sendTranscription: setup?.sendTranscription,
-    chatMessages,
-    transcriptions,
-    isSending,
-    addLocalMessage: setup?.addLocalMessage
-  };
+  return session && session.room === room
+    ? session.chat
+    : { chatMessages: [], transcriptions: [], isSending: false };
 }
 
 /**
@@ -76,12 +103,13 @@ export function Chat({ messageFormatter, chatContext, languageOptions, supported
   const inputRef = React.useRef<HTMLInputElement>(null);
   const ulRef = React.useRef<HTMLUListElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { send, chatMessages, transcriptions, isSending } = chatContext || useChat();
+  const room = useRoomContext();
+  const internalChat = useRoomChat(chatContext ? undefined : room);
+  const { send, chatMessages, transcriptions, isSending } = chatContext ?? internalChat;
   const layoutContext = useMaybeLayoutContext();
   const lastReadMsgAt = React.useRef<ChatMessage['timestamp']>(0);
   const lastReadTranscriptionAt = React.useRef<ChatMessage['timestamp']>(0);
   const [selectedType, setSelectedType] = React.useState<ChatMessage['type']>('text');
-  const room = useRoomContext();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

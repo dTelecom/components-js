@@ -30,7 +30,7 @@ jobs:
           yarn install --frozen-lockfile --non-interactive
           yarn build:react
           for package in core react styles; do
-            yarn workspace "@dtelecom/components-$package" test --threads=false
+            yarn workspace "@dtelecom/components-$package" test --no-file-parallelism
             npm pack "./packages/$package" --pack-destination "$RUNNER_TEMP/npm-packages" --silent
           done
       - uses: ./tooling/consumer

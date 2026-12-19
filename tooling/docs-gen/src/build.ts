@@ -5,7 +5,6 @@ import { promisify } from 'util';
 import { promises as fs } from 'fs';
 import * as docgen from 'react-docgen-typescript';
 import type { ComponentDoc } from 'react-docgen-typescript';
-import mkdirp from 'mkdirp';
 import { mdxComponentTemplate, mdxHookTemplate } from './mdx-template';
 import { mdComponentTemplate, mdHookTemplate } from './md-templates';
 
@@ -37,7 +36,7 @@ const tsConfigPath = path.join(sourcePath, '..', 'tsconfig.json');
 export async function main() {
   const componentFiles = await findFiles();
   if (componentFiles.length) {
-    await mkdirp(outputPath);
+    await fs.mkdir(outputPath, { recursive: true });
   }
   log('Parsing files for component types...');
   log(`Generation TARGET is: ${TARGET}`);
@@ -58,7 +57,10 @@ export async function main() {
 
 if (require.main === module) {
   // run main function if called via cli
-  main().catch(console.error);
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }
 
 /**
@@ -171,7 +173,7 @@ async function writeComponentInfoFilesMdx(componentInfo: ComponentInfo[]) {
       const componentDirPath = path.join(outputPath);
       const filePath = path.join(componentDirPath, info.fileName);
       const content = info.mdx;
-      await mkdirp(componentDirPath);
+      await fs.mkdir(componentDirPath, { recursive: true });
       return fs.writeFile(filePath, content);
     }),
   );
@@ -186,7 +188,7 @@ async function writeComponentInfoFilesMd(componentInfo: GenInfoMarkdown[]) {
       const dirPath = path.join(outputPath, 'markdown', info.isHook ? 'hooks' : 'components');
       const filePath = path.join(dirPath, info.fileName);
       const content = info.md;
-      await mkdirp(dirPath);
+      await fs.mkdir(dirPath, { recursive: true });
       return fs.writeFile(filePath, content);
     }),
   );

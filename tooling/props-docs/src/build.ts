@@ -5,7 +5,6 @@ import { promisify } from 'util';
 import { promises as fs } from 'fs';
 import * as docgen from 'react-docgen-typescript';
 import { ComponentDoc } from 'react-docgen-typescript';
-import { mkdirp } from 'mkdirp';
 
 type ComponentInfo = {
   def: ComponentDoc;
@@ -34,7 +33,7 @@ const tsConfigPath = path.join(sourcePath, '..', 'tsconfig.json');
 export async function main() {
   const componentFiles = await findComponentFiles();
   if (componentFiles.length) {
-    await mkdirp(outputPath);
+    await fs.mkdir(outputPath, { recursive: true });
   }
 
   log('Parsing files for component types...');
@@ -58,7 +57,10 @@ export async function main() {
 
 if (require.main === module) {
   // run main function if called via cli
-  main().catch(console.error);
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 }
 
 /**

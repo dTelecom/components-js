@@ -23,8 +23,8 @@
     "src"
   ],
   "scripts": {
-    "build": "tsup --onSuccess \"tsc --declaration --emitDeclarationOnly\"",
-    "dev": "tsup --watch --onSuccess \"tsc --declaration --emitDeclarationOnly\"",
+    "build": "node ../../tooling/bundle.cjs && tsc --emitDeclarationOnly",
+    "dev": "node ../../tooling/bundle.cjs --watch",
     "lint": "eslint -f unix \"src/**/*.{ts,tsx}\"",
     "test": "vitest --run",
     "test:watch": "vitest",
@@ -45,11 +45,12 @@
     "@dtelecom/components-styles": "~1.0.9",
     "@size-limit/file": "^8.2.4",
     "@size-limit/webpack": "^8.2.4",
+    "esbuild": "0.28.2",
     "eslint-config-lk-custom": "^0.1.1",
     "size-limit": "^8.2.4",
-    "tsup": "^7.0.0",
     "typescript": "5.0.4",
-    "vitest": "^0.32.0"
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=14"
