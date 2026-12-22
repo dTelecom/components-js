@@ -1,7 +1,6 @@
 import 'regenerator-runtime/runtime';
-import glob from 'glob';
+import { glob } from 'tinyglobby';
 import path from 'path';
-import { promisify } from 'util';
 import { promises as fs } from 'fs';
 import * as docgen from 'react-docgen-typescript';
 import { ComponentDoc } from 'react-docgen-typescript';
@@ -13,8 +12,6 @@ type ComponentInfo = {
   exportName: string;
   importPath: string;
 };
-
-const globAsync = promisify(glob);
 
 // const excludedPropNames = propNames.concat(['as', 'apply', 'sx', '__css', 'css']);
 
@@ -67,10 +64,13 @@ if (require.main === module) {
  * Find all TypeScript files which could contain component definitions
  */
 async function findComponentFiles() {
-  return globAsync('**/src/**/*.@(ts|tsx)', {
+  const files = await glob('**/src/**/*.{ts,tsx}', {
     cwd: sourcePath,
+    followSymbolicLinks: false,
     ignore: ['**/core/**', '**/node_modules/**', '**/index.ts'],
   });
+  // TypeScript uses input order when emitting unions in the generated docs.
+  return files.sort((a, b) => a.localeCompare(b, 'en'));
 }
 
 /**

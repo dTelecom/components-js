@@ -67,7 +67,7 @@
     "prebuild": "node ../../tooling/clean.cjs",
     "build": "yarn compile:sass && yarn postcss && yarn generate:types",
     "compile:sass": "sass scss:.temp/general --style compressed",
-    "dev": "nodemon -e scss,js -x \"yarn build\"",
+    "dev": "turbo watch build --filter=@dtelecom/components-styles",
     "generate:types": "yarn generate:types:unprefixed && yarn generate:types:prefixed",
     "generate:types:prefixed": "node generate-types.cjs prefixed",
     "generate:types:unprefixed": "node generate-types.cjs unprefixed",
@@ -78,7 +78,6 @@
   "peerDependencies": {},
   "devDependencies": {
     "modern-normalize": "^2.0.0",
-    "nodemon": "^3.0.3",
     "param-case": "^3.0.4",
     "postcss": "^8.4.17",
     "postcss-cli": "^10.0.0",

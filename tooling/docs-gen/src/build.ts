@@ -1,7 +1,6 @@
 import 'regenerator-runtime/runtime';
-import glob from 'glob';
+import { glob } from 'tinyglobby';
 import path from 'path';
-import { promisify } from 'util';
 import { promises as fs } from 'fs';
 import * as docgen from 'react-docgen-typescript';
 import type { ComponentDoc } from 'react-docgen-typescript';
@@ -27,7 +26,6 @@ type GenInfoMarkdown = {
 };
 
 const TARGET: 'mdx' | 'md' = 'md';
-const globAsync = promisify(glob);
 const rootDir = path.join(__dirname, '..', '..', '..');
 const sourcePath = path.join(rootDir, 'packages');
 const outputPath = path.join(__dirname, '..', 'generated');
@@ -67,10 +65,13 @@ if (require.main === module) {
  * Find all TypeScript files which could contain component definitions
  */
 async function findFiles() {
-  return globAsync('**/src/**/*.@(ts|tsx)', {
+  const files = await glob('**/src/**/*.{ts,tsx}', {
     cwd: sourcePath,
+    followSymbolicLinks: false,
     ignore: ['**/core/**', '**/node_modules/**', '**/index.ts', '**/assets/**'],
   });
+  // TypeScript uses input order when emitting unions in the generated docs.
+  return files.sort((a, b) => a.localeCompare(b, 'en'));
 }
 
 /**

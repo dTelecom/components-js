@@ -6,7 +6,7 @@
  * then from project root run it with: `node path/to-this/file.js`.
  */
 const fs = require('fs');
-const glob = require('glob');
+const { globSync } = require('tinyglobby');
 
 const YOU_ARE_HERE_ICON = '👈';
 const NAVIGATION_BLOCK = `<!--NAV_START-->
@@ -71,13 +71,12 @@ function main() {
   console.info(
     '\nUpdate navigation blocks in all README.md files...\n---------------------------------------------\n',
   );
-  glob('**/README.md', { ignore: ['**/node_modules/**/*', '**/dist/**/*'] }, (err, files) => {
-    console.log(`📝 Files matching Regex (count ${files.length}):\n`, files);
-    if (err) throw err;
-    files.map((path) => {
-      replaceNavigationBlock(path);
-    });
+  const files = globSync('**/README.md', {
+    followSymbolicLinks: false,
+    ignore: ['**/node_modules/**', '**/dist/**'],
   });
+  console.log(`📝 Files matching Regex (count ${files.length}):\n`, files);
+  files.forEach(replaceNavigationBlock);
 }
 
 main();
