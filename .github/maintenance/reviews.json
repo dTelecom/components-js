@@ -1,0 +1,342 @@
+{
+  "owner": "dTelecom SDK maintainers",
+  "reviewBy": "2027-01-22",
+  "upstream": {
+    "svg": [
+      [
+        "@svgr/cli",
+        "8.1.0",
+        "@svgr/plugin-svgo"
+      ],
+      [
+        "@svgr/plugin-svgo",
+        "8.1.0",
+        "svgo"
+      ],
+      [
+        "svgo",
+        "3.3.5",
+        "css-select"
+      ],
+      [
+        "svgo",
+        "3.3.5",
+        "css-what"
+      ],
+      [
+        "css-select",
+        "5.2.2",
+        "domutils"
+      ],
+      [
+        "css-select",
+        "5.2.2",
+        "css-what"
+      ]
+    ],
+    "tsdoc": [
+      [
+        "eslint-plugin-tsdoc",
+        "0.5.4",
+        "@typescript-eslint/utils"
+      ],
+      [
+        "@typescript-eslint/utils",
+        "8.56.1",
+        "@typescript-eslint/typescript-estree",
+        2
+      ],
+      [
+        "@typescript-eslint/typescript-estree",
+        "8.56.1",
+        "minimatch",
+        2
+      ]
+    ],
+    "api": [
+      [
+        "@microsoft/api-extractor",
+        "7.61.2",
+        "semver"
+      ],
+      [
+        "@rushstack/node-core-library",
+        "5.26.0",
+        "semver"
+      ]
+    ],
+    "size": [
+      [
+        "@size-limit/file",
+        "8.2.6",
+        "semver"
+      ]
+    ]
+  },
+  "findings": {
+    "css-what@6.2.2": {
+      "scope": "Development tooling",
+      "reason": "SVGR 8 requires SVGO 3 and css-select 5. Fixed lines require css-what 8.1 and domutils 4.1",
+      "watch": [
+        "svg"
+      ],
+      "paths": [
+        "packages/react devDependencies → @svgr/cli@8.1.0 → @svgr/plugin-svgo@8.1.0 → svgo@3.3.5 → css-select@5.2.2 → css-what@6.2.2",
+        "packages/react devDependencies → @svgr/cli@8.1.0 → @svgr/plugin-svgo@8.1.0 → svgo@3.3.5 → css-what@6.2.2"
+      ],
+      "advisories": {
+        "GHSA-2xp8-p559-r942": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-141400",
+            "GHSA-2xp8-p559-r942"
+          ],
+          "modified": "2026-12-10T00:15:37.247743659Z"
+        },
+        "GHSA-4x64-245j-54h4": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-141401",
+            "GHSA-4x64-245j-54h4"
+          ],
+          "modified": "2026-12-10T00:15:58.362736741Z"
+        },
+        "GHSA-9j36-46c5-8qff": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-141399",
+            "GHSA-9j36-46c5-8qff"
+          ],
+          "modified": "2026-12-10T00:15:58.362222523Z"
+        }
+      }
+    },
+    "domutils@3.2.2": {
+      "scope": "Development tooling",
+      "reason": "SVGR 8 requires SVGO 3 and css-select 5. Fixed lines require css-what 8.1 and domutils 4.1",
+      "watch": [
+        "svg"
+      ],
+      "paths": [
+        "packages/react devDependencies → @svgr/cli@8.1.0 → @svgr/plugin-svgo@8.1.0 → svgo@3.3.5 → css-select@5.2.2 → domutils@3.2.2"
+      ],
+      "advisories": {
+        "GHSA-42h4-gpjh-8xhf": {
+          "score": 7.5,
+          "aliases": [
+            "CVE-2026-145165",
+            "GHSA-42h4-gpjh-8xhf"
+          ],
+          "modified": "2026-12-22T19:00:56.927668639Z"
+        },
+        "GHSA-5pwf-qwq7-cwxj": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-145166",
+            "GHSA-5pwf-qwq7-cwxj"
+          ],
+          "modified": "2026-12-22T19:00:57.121243412Z"
+        },
+        "GHSA-67qx-9g9r-35qr": {
+          "score": 7.5,
+          "aliases": [
+            "CVE-2026-145164",
+            "GHSA-67qx-9g9r-35qr"
+          ],
+          "modified": "2026-12-22T20:00:08.401111262Z"
+        },
+        "GHSA-f3vc-4w2g-4762": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-145167",
+            "GHSA-f3vc-4w2g-4762"
+          ],
+          "modified": "2026-12-22T19:00:56.422097083Z"
+        },
+        "GHSA-pvqx-4ghw-x6gp": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-145158",
+            "GHSA-pvqx-4ghw-x6gp"
+          ],
+          "modified": "2026-12-22T19:00:57.071772896Z"
+        },
+        "GHSA-qx47-vpjg-465w": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-145168",
+            "GHSA-qx47-vpjg-465w"
+          ],
+          "modified": "2026-12-22T19:00:56.565944855Z"
+        }
+      }
+    },
+    "fast-jwt@5.0.6": {
+      "scope": "Private example only",
+      "reason": "Action for example owner — upgrade server-sdk-js to 4.4.2 or newer. Excluded from SDK scope",
+      "watch": [],
+      "paths": [
+        "examples/first-call dependencies → @dtelecom/server-sdk-js@4.4.0 → fast-jwt@5.0.6"
+      ],
+      "advisories": {
+        "GHSA-3j8v-cgw4-2g6q": {
+          "score": 5.3,
+          "aliases": [
+            "CVE-2026-35040",
+            "GHSA-3j8v-cgw4-2g6q"
+          ],
+          "modified": "2026-04-09T19:17:26.846555Z"
+        },
+        "GHSA-5hjw-83fp-phq9": {
+          "score": 8.1,
+          "aliases": [
+            "CVE-2026-107723",
+            "GHSA-5hjw-83fp-phq9"
+          ],
+          "modified": "2026-10-08T22:15:05.904211357Z"
+        },
+        "GHSA-687g-22h4-j4w4": {
+          "score": 5.9,
+          "aliases": [
+            "CVE-2026-107721",
+            "GHSA-687g-22h4-j4w4"
+          ],
+          "modified": "2026-10-08T22:15:05.893519907Z"
+        },
+        "GHSA-8wpc-h4q6-8fxv": {
+          "score": 7.4,
+          "aliases": [
+            "CVE-2026-107720",
+            "GHSA-8wpc-h4q6-8fxv"
+          ],
+          "modified": "2026-10-08T22:15:07.105532249Z"
+        },
+        "GHSA-cjw9-ghj4-fwxf": {
+          "score": 4.2,
+          "aliases": [
+            "CVE-2026-35041",
+            "GHSA-cjw9-ghj4-fwxf"
+          ],
+          "modified": "2026-04-09T19:19:01.951859Z"
+        },
+        "GHSA-gmvf-9v4p-v8jc": {
+          "score": 9.1,
+          "aliases": [
+            "CVE-2026-44351",
+            "GHSA-gmvf-9v4p-v8jc"
+          ],
+          "modified": "2026-05-14T20:49:42.175667Z"
+        },
+        "GHSA-hm7r-c7qw-ghp6": {
+          "score": 7.5,
+          "aliases": [
+            "CVE-2026-35042",
+            "GHSA-hm7r-c7qw-ghp6"
+          ],
+          "modified": "2026-04-06T23:49:39.770398Z"
+        },
+        "GHSA-mvf2-f6gm-w987": {
+          "score": 9.1,
+          "aliases": [
+            "CVE-2026-34950",
+            "GHSA-mvf2-f6gm-w987"
+          ],
+          "modified": "2026-04-07T17:34:20.291474Z"
+        },
+        "GHSA-rp9m-7r4c-75qg": {
+          "score": 9.1,
+          "aliases": [
+            "CVE-2026-35039",
+            "GHSA-rp9m-7r4c-75qg"
+          ],
+          "modified": "2026-04-08T12:02:30.353217Z"
+        },
+        "GHSA-x937-hj6v-793p": {
+          "score": 4.2,
+          "aliases": [
+            "CVE-2026-107719",
+            "GHSA-x937-hj6v-793p"
+          ],
+          "modified": "2026-10-08T22:30:41.090413721Z"
+        }
+      }
+    },
+    "minimatch@10.2.6": {
+      "scope": "Development tooling",
+      "reason": "TSDoc still requires typescript-eslint 8.56.x with minimatch 10",
+      "watch": [
+        "tsdoc"
+      ],
+      "paths": [
+        "tooling/eslint-config-custom devDependencies → eslint-plugin-tsdoc@0.5.4 → @typescript-eslint/utils@8.56.1 → @typescript-eslint/typescript-estree@8.56.1 → minimatch@10.2.6"
+      ],
+      "advisories": {
+        "GHSA-c859-jr93-m5j4": {
+          "score": 5.4,
+          "aliases": [
+            "CVE-2026-140006",
+            "GHSA-c859-jr93-m5j4"
+          ],
+          "modified": "2026-12-01T18:15:04.042668500Z"
+        },
+        "GHSA-g3hv-75wg-m249": {
+          "score": 6.9,
+          "aliases": [
+            "CVE-2026-118764",
+            "GHSA-g3hv-75wg-m249"
+          ],
+          "modified": "2026-11-04T17:01:25.850114200Z"
+        }
+      }
+    },
+    "semver@7.5.3": {
+      "scope": "Development tooling",
+      "reason": "size-limit 8 pins semver 7.5.3. Latest major drops Node 22.14",
+      "watch": [
+        "size"
+      ],
+      "paths": [
+        "packages/core devDependencies → @size-limit/file@8.2.6 → semver@7.5.3",
+        "packages/react devDependencies → @size-limit/file@8.2.6 → semver@7.5.3"
+      ],
+      "advisories": {
+        "GHSA-rfgr-cjwv-66j6": {
+          "score": 6.2,
+          "aliases": [
+            "CVE-2026-137201",
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "modified": "2026-12-15T21:30:07.545424294Z"
+        }
+      }
+    },
+    "semver@7.7.4": {
+      "scope": "Development tooling",
+      "reason": "API Extractor and RushStack require semver ~7.7.4 below 7.8.6",
+      "watch": [
+        "api"
+      ],
+      "paths": [
+        "packages/react devDependencies → @microsoft/api-documenter@7.30.24 → @microsoft/api-extractor-model@7.33.20 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-documenter@7.30.24 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-documenter@7.30.24 → @rushstack/terminal@0.24.12 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-documenter@7.30.24 → @rushstack/ts-command-line@5.3.22 → @rushstack/terminal@0.24.12 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-extractor@7.61.2 → @microsoft/api-extractor-model@7.33.20 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-extractor@7.61.2 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-extractor@7.61.2 → @rushstack/terminal@0.24.12 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-extractor@7.61.2 → @rushstack/ts-command-line@5.3.22 → @rushstack/terminal@0.24.12 → @rushstack/node-core-library@5.26.0 → semver@7.7.4",
+        "packages/react devDependencies → @microsoft/api-extractor@7.61.2 → semver@7.7.4"
+      ],
+      "advisories": {
+        "GHSA-rfgr-cjwv-66j6": {
+          "score": 6.2,
+          "aliases": [
+            "CVE-2026-137201",
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "modified": "2026-12-15T21:30:07.545424294Z"
+        }
+      }
+    }
+  }
+}
