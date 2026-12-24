@@ -171,96 +171,6 @@
         }
       }
     },
-    "fast-jwt@5.0.6": {
-      "scope": "Private example only",
-      "reason": "Action for example owner — upgrade server-sdk-js to 4.4.2 or newer. Excluded from SDK scope",
-      "watch": [],
-      "paths": [
-        "examples/first-call dependencies → @dtelecom/server-sdk-js@4.4.0 → fast-jwt@5.0.6"
-      ],
-      "advisories": {
-        "GHSA-3j8v-cgw4-2g6q": {
-          "score": 5.3,
-          "aliases": [
-            "CVE-2026-35040",
-            "GHSA-3j8v-cgw4-2g6q"
-          ],
-          "modified": "2026-04-09T19:17:26.846555Z"
-        },
-        "GHSA-5hjw-83fp-phq9": {
-          "score": 8.1,
-          "aliases": [
-            "CVE-2026-107723",
-            "GHSA-5hjw-83fp-phq9"
-          ],
-          "modified": "2026-10-08T22:15:05.904211357Z"
-        },
-        "GHSA-687g-22h4-j4w4": {
-          "score": 5.9,
-          "aliases": [
-            "CVE-2026-107721",
-            "GHSA-687g-22h4-j4w4"
-          ],
-          "modified": "2026-10-08T22:15:05.893519907Z"
-        },
-        "GHSA-8wpc-h4q6-8fxv": {
-          "score": 7.4,
-          "aliases": [
-            "CVE-2026-107720",
-            "GHSA-8wpc-h4q6-8fxv"
-          ],
-          "modified": "2026-10-08T22:15:07.105532249Z"
-        },
-        "GHSA-cjw9-ghj4-fwxf": {
-          "score": 4.2,
-          "aliases": [
-            "CVE-2026-35041",
-            "GHSA-cjw9-ghj4-fwxf"
-          ],
-          "modified": "2026-04-09T19:19:01.951859Z"
-        },
-        "GHSA-gmvf-9v4p-v8jc": {
-          "score": 9.1,
-          "aliases": [
-            "CVE-2026-44351",
-            "GHSA-gmvf-9v4p-v8jc"
-          ],
-          "modified": "2026-05-14T20:49:42.175667Z"
-        },
-        "GHSA-hm7r-c7qw-ghp6": {
-          "score": 7.5,
-          "aliases": [
-            "CVE-2026-35042",
-            "GHSA-hm7r-c7qw-ghp6"
-          ],
-          "modified": "2026-04-06T23:49:39.770398Z"
-        },
-        "GHSA-mvf2-f6gm-w987": {
-          "score": 9.1,
-          "aliases": [
-            "CVE-2026-34950",
-            "GHSA-mvf2-f6gm-w987"
-          ],
-          "modified": "2026-04-07T17:34:20.291474Z"
-        },
-        "GHSA-rp9m-7r4c-75qg": {
-          "score": 9.1,
-          "aliases": [
-            "CVE-2026-35039",
-            "GHSA-rp9m-7r4c-75qg"
-          ],
-          "modified": "2026-04-08T12:02:30.353217Z"
-        },
-        "GHSA-x937-hj6v-793p": {
-          "score": 4.2,
-          "aliases": [
-            "CVE-2026-107719",
-            "GHSA-x937-hj6v-793p"
-          ],
-          "modified": "2026-10-08T22:30:41.090413721Z"
-        }
-      }
-    },
     "minimatch@10.2.6": {
       "scope": "Development tooling",
       "reason": "TSDoc still requires typescript-eslint 8.56.x with minimatch 10",
@@ -338,5 +248,13 @@
         }
       }
     }
+  },
+  "requiredWorkspaces": [
+    "packages/*",
+    "docs/*",
+    "tooling/*"
+  ],
+  "privateExamples": {
+    "examples/first-call": "dtelecom-react-first-call"
   }
 }

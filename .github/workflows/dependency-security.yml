@@ -56,10 +56,14 @@ jobs:
             echo "1fc6fdaf70323755351ae9e10c719891a20c03e6d12d4fc940877aece1993944  $RUNNER_TEMP/parser.tgz" | sha256sum -c -
             parser="$RUNNER_TEMP/yarn-parser.cjs"
             tar -xOf "$RUNNER_TEMP/parser.tgz" package/index.js > "$parser"
+            node "$POLICY/maintenance/examples.cjs" "$scan" "$parser" "$RUNNER_TEMP/sdk.json"
+            scan="$RUNNER_TEMP/sdk.json"
             jq -r '.results[].packages[].vulnerabilities[]?.aliases[]?' "$scan" > "$RUNNER_TEMP/aliases"
             python3 -I "$POLICY/check_kev.py" < "$RUNNER_TEMP/aliases"
           fi
           node "$POLICY/maintenance/yarn.cjs" "$scan" "$parser"
+      - name: Test private example isolation
+        run: node --test "$POLICY/maintenance/examples.test.cjs"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
